@@ -1,0 +1,23 @@
+services:
+  drupal:
+    image: localhost/soul_d11:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        REPO_DIR: soul_d10
+        ENV_HOST: 10.0.2.2
+    container_name: soul_d11
+    environment:
+      ENV_USR: root
+      ENV_HOST: 10.0.2.2
+      ENV_DB: soul_d11
+      ENV_PSWD: root
+    ports:
+      - "9081:80"
+    restart: unless-stopped
+    network_mode: "slirp4netns:allow_host_loopback=true"
+    cap_add:
+      - NET_RAW
+    volumes:
+      - ./soul_d10/sites/default/files:/var/www/html/sites/default/files
